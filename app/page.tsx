@@ -5,55 +5,97 @@ import { useState } from "react";
 // Navigation Component
 function Navigation() {
   const [isTestimonialsOpen, setIsTestimonialsOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4">
-      {/* Logo */}
-      <div className="flex items-center">
-        <a href="/">
-          <svg fill="none" viewBox="0 0 119 49" className="h-8 w-auto lg:h-9">
-            <path fill="#14AED5" d="M14.704 8.38v4.481H10.45V8.51c0-3.443-.524-4.807-2.618-4.807-2.03 0-2.553 1.69-2.553 5.262v2.273c0 1.95.59 4.028 1.57 5.782l5.302 9.289c1.637 2.858 2.553 5.52 2.553 8.704v3.183c0 7.275-1.178 10.328-7.069 10.328-5.628 0-6.872-2.404-6.872-8.185v-5.196h4.254v5.066c0 3.508.524 4.872 2.684 4.872 2.487 0 2.749-1.948 2.749-6.236v-3.248c0-2.338-.393-4.287-1.31-5.976l-5.628-9.938c-1.702-2.923-2.422-5.327-2.422-6.95v-2.729C1.09 3.248 2.53.26 7.832.26c5.628 0 6.872 2.273 6.872 8.12ZM21.078.973h5.236c5.825 0 8.247 1.104 8.247 6.106v13.446c0 5.002-2.422 6.106-8.247 6.106h-1.178v21.111h-4.058V.974Zm4.058 3.443V23.19h1.113c3.6 0 4.058-1.3 4.058-5.327v-8.12c0-4.027-.458-5.326-4.058-5.326h-1.113ZM40.205.974h6.218c5.825 0 8.181 1.104 8.181 6.106v10.588c0 3.703-1.113 5.262-5.105 5.586 4.189.26 5.432 1.754 5.432 5.587v18.902h-4.32V30.27c0-4.222-.72-5.262-4.843-5.262h-1.505v22.735h-4.058V.974Zm4.058 3.443V21.5h1.44c4.058 0 4.647-1.17 4.647-5.262V9.743c0-4.092-.59-5.326-4.647-5.326h-1.44ZM90.426.974h4.058v43.067h7.33v3.702H90.426V.974Zm15.994 0h11.258v3.703h-7.2V21.5h6.872v3.702h-6.872v18.838h7.396v3.702H106.42V.974Z"></path>
-            <path fill="#76DC00" d="M62.655.974h4.32v46.77h-4.32V.974Zm9.083 0h13.81v3.703h-4.843v43.067h-4.123V4.677h-4.844V.974Z"></path>
-          </svg>
-        </a>
+    <nav className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-4">
+      <div className="flex items-center justify-between">
+        {/* Logo */}
+        <div className="flex items-center">
+          <a href="/">
+            <svg fill="none" viewBox="0 0 119 49" className="h-8 w-auto lg:h-9">
+              <path fill="#14AED5" d="M14.704 8.38v4.481H10.45V8.51c0-3.443-.524-4.807-2.618-4.807-2.03 0-2.553 1.69-2.553 5.262v2.273c0 1.95.59 4.028 1.57 5.782l5.302 9.289c1.637 2.858 2.553 5.52 2.553 8.704v3.183c0 7.275-1.178 10.328-7.069 10.328-5.628 0-6.872-2.404-6.872-8.185v-5.196h4.254v5.066c0 3.508.524 4.872 2.684 4.872 2.487 0 2.749-1.948 2.749-6.236v-3.248c0-2.338-.393-4.287-1.31-5.976l-5.628-9.938c-1.702-2.923-2.422-5.327-2.422-6.95v-2.729C1.09 3.248 2.53.26 7.832.26c5.628 0 6.872 2.273 6.872 8.12ZM21.078.973h5.236c5.825 0 8.247 1.104 8.247 6.106v13.446c0 5.002-2.422 6.106-8.247 6.106h-1.178v21.111h-4.058V.974Zm4.058 3.443V23.19h1.113c3.6 0 4.058-1.3 4.058-5.327v-8.12c0-4.027-.458-5.326-4.058-5.326h-1.113ZM40.205.974h6.218c5.825 0 8.181 1.104 8.181 6.106v10.588c0 3.703-1.113 5.262-5.105 5.586 4.189.26 5.432 1.754 5.432 5.587v18.902h-4.32V30.27c0-4.222-.72-5.262-4.843-5.262h-1.505v22.735h-4.058V.974Zm4.058 3.443V21.5h1.44c4.058 0 4.647-1.17 4.647-5.262V9.743c0-4.092-.59-5.326-4.647-5.326h-1.44ZM90.426.974h4.058v43.067h7.33v3.702H90.426V.974Zm15.994 0h11.258v3.703h-7.2V21.5h6.872v3.702h-6.872v18.838h7.396v3.702H106.42V.974Z"></path>
+              <path fill="#76DC00" d="M62.655.974h4.32v46.77h-4.32V.974Zm9.083 0h13.81v3.703h-4.843v43.067h-4.123V4.677h-4.844V.974Z"></path>
+            </svg>
+          </a>
+        </div>
+
+        {/* Desktop Navigation - Hidden on Mobile */}
+        <div className="hidden md:flex items-center gap-1 bg-[#1a1a1a]/80 backdrop-blur-md rounded-full px-2 py-1.5 border border-gray-800">
+          <a href="#" className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
+            Overview
+          </a>
+          <a href="#" className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
+            Technology
+          </a>
+          <div className="relative">
+            <button
+              onClick={() => setIsTestimonialsOpen(!isTestimonialsOpen)}
+              className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1"
+            >
+              Industries
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+          <a href="#" className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
+            Team
+          </a>
+        </div>
+
+        {/* Mobile Burger Menu Button */}
+        <button
+          className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-[#1a1a1a]/80 backdrop-blur-md border border-gray-800 text-gray-300"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          {isMobileMenuOpen ? (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
+
+        {/* Right Actions - Hidden on Mobile */}
+        <div className="hidden md:flex items-center gap-4">
+        </div>
       </div>
 
-      {/* Center Navigation */}
-      <div className="hidden md:flex items-center gap-1 bg-[#1a1a1a]/80 backdrop-blur-md rounded-full px-2 py-1.5 border border-gray-800">
-        <a href="#" className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
-          Overview
-        </a>
-        <a href="#" className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
-          Technology
-        </a>
-        <div className="relative">
+      {/* Mobile Menu Dropdown */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden absolute top-20 left-4 right-4 bg-[#1a1a1a]/95 backdrop-blur-md border border-gray-800 rounded-2xl p-4 flex flex-col gap-2 shadow-2xl animate-fade-in z-50">
+          <a href="#" className="px-4 py-3 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+            Overview
+          </a>
+          <a href="#" className="px-4 py-3 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+            Technology
+          </a>
           <button
             onClick={() => setIsTestimonialsOpen(!isTestimonialsOpen)}
-            className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-1"
+            className="px-4 py-3 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors flex items-center justify-between w-full"
           >
             Industries
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className={`w-4 h-4 transition-transform ${isTestimonialsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-        </div>
-        <a href="#" className="px-4 py-2 text-sm text-gray-300 hover:text-white transition-colors">
-          Team
-        </a>
-      </div>
 
-      {/* Right Actions */}
-      <div className="flex items-center gap-4">
-        {/* <a href="#" className="text-sm text-gray-300 hover:text-white transition-colors">
-          Log In
-        </a> */}
-        {/* <a
-          href="#"
-          className="px-4 py-2 text-sm bg-transparent border border-gray-600 rounded-lg hover:bg-gray-800 transition-colors"
-        >
-          Join Our Newsletter
-        </a> */}
-      </div>
+          {isTestimonialsOpen && (
+            <div className="pl-4 flex flex-col gap-1 border-l border-gray-700 ml-4">
+              {/* <a href="#" className="px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors">Something A</a> */}
+              {/* <a href="#" className="px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors">Something B</a> */}
+            </div>
+          )}
+
+          <a href="#" className="px-4 py-3 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+            Team
+          </a>
+        </div>
+      )}
     </nav>
   );
 }
@@ -267,26 +309,26 @@ function WaveBackground() {
 }
 
 // Icon Components
-function RoboticsIcon() {
+function RoboticsIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5 text-[#14AED5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className={`${className} text-[#14AED5]`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 14.5M14.25 3.104c.251.023.501.05.75.082M19.8 14.5l-1.5 1.5m-11.6-1.5l1.5 1.5m6.3 0l3 3m-9.3-3l-3 3m3-3v3m6-3v3" />
     </svg>
   );
 }
 
-function VisionIcon() {
+function VisionIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5 text-[#76DC00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className={`${className} text-[#76DC00]`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
     </svg>
   );
 }
 
-function ChipIcon() {
+function ChipIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5 text-[#14AED5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className={`${className} text-[#14AED5]`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
     </svg>
   );
@@ -295,12 +337,12 @@ function ChipIcon() {
 // Partner Card Component
 function PartnerCard({ title, icon }: { title: string; icon: React.ReactNode }) {
   return (
-    <div className="group flex flex-col items-center justify-center w-46 h-28 px-4 rounded-xl bg-[#1a1a1a]/80 backdrop-blur border border-gray-800 hover:bg-[#1a1a1a] hover:border-gray-700 transition-all duration-300 cursor-pointer">
+    <div className="group flex flex-col items-center justify-center w-full sm:w-40 md:w-44 lg:w-48 h-48 sm:h-28 px-4 py-8 sm:py-4 rounded-xl bg-[#1a1a1a]/80 backdrop-blur border border-gray-800 hover:bg-[#1a1a1a] hover:border-gray-700 transition-all duration-300 cursor-pointer">
       {/* Icon */}
-      <div className="w-10 h-10 rounded-lg bg-[#2a2a2a] flex items-center justify-center mb-2 transition-colors">
+      <div className="w-20 h-20 sm:w-10 sm:h-10 rounded-2xl sm:rounded-lg bg-[#2a2a2a] flex items-center justify-center mb-6 sm:mb-2 transition-colors">
         {icon}
       </div>
-      <span className="text-sm text-gray-300 font-medium text-center">{title}</span>
+      <span className="text-xl sm:text-sm text-gray-300 font-medium text-center leading-tight">{title}</span>
     </div>
   );
 }
@@ -359,10 +401,10 @@ export default function Home() {
           <p className="text-sm text-gray-500 mb-6">Focusing on</p>
 
           {/* Partner Cards */}
-          <div className="flex gap-4">
-            <PartnerCard title="Robotics & Autonomy" icon={<RoboticsIcon />} />
-            <PartnerCard title="Perception & Vision" icon={<VisionIcon />} />
-            <PartnerCard title="Edge AI Intelligence" icon={<ChipIcon />} />
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-4 w-full max-w-sm sm:max-w-none px-4 sm:px-0">
+            <PartnerCard title="Robotics & Autonomy" icon={<RoboticsIcon className="w-10 h-10 sm:w-5 sm:h-5" />} />
+            <PartnerCard title="Perception & Vision" icon={<VisionIcon className="w-10 h-10 sm:w-5 sm:h-5" />} />
+            <PartnerCard title="Edge AI Intelligence" icon={<ChipIcon className="w-10 h-10 sm:w-5 sm:h-5" />} />
           </div>
         </div>
       </div>
